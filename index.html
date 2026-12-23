@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>30-Day Punch Card</title>
+<script>
+/* ---------- SETUP: paste your two Supabase values between the quotes ---------- */
+const SUPABASE_URL = "https://pqxffdutvivinuksadxk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gmEYxGS4ghhsEjUsVOyFsA_CdlDRTlu";
+/* Leave both empty to see a preview with sample people. ------------------------ */
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#20398f;--deep:#142666;--gold:#ffc62e;--gold2:#e9a900;--sheet:#f2f5fd;--line:#c3cdec;--pink:#c2255c;--ink:#142666}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main,header,nav{max-width:560px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px}h3{font-size:19px}p{margin:0}
+header{padding-top:24px;padding-bottom:16px}header p{margin-top:6px;color:#d5defa}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ff8fb3;outline-offset:2px}
+nav{display:flex;gap:4px}
+nav button{flex:1;min-height:46px;border:0;background:none;color:#d5defa;border-bottom:4px solid transparent;font-weight:700}
+nav button[aria-current=page]{color:#fff;border-color:var(--gold)}
+main{padding-top:20px;padding-bottom:64px}
+.demo{background:var(--deep);text-align:center;padding:8px 16px;font-size:15px}
+.card{background:var(--gold);color:var(--ink);border-radius:14px 14px 0 0;padding:20px 16px 18px}
+.card .habit{margin:4px 0 16px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+.grid .wd{font-size:14px;font-weight:700}
+.day{aspect-ratio:1;width:100%;padding:0;border-radius:50%;border:2px solid var(--gold2);background:#ffd663;font-weight:700;font-size:16px;color:var(--ink)}
+.day:disabled{background:none;color:#6b4f00}
+.day.today{border:3px solid var(--ink)}
+.day[aria-pressed=true]{background:var(--blue);border-color:var(--deep);color:#fff;box-shadow:inset 0 3px 4px #0b1743}
+.day.pop{animation:pop .28s ease-out}@keyframes pop{40%{transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.day.pop{animation:none}}
+.stubs{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px dotted var(--blue);background:var(--gold);border-radius:0 0 14px 14px;color:var(--ink);overflow:hidden}
+.stub{padding:12px 6px;text-align:center;font-size:15px;line-height:1.3}
+.stub+.stub{border-left:3px dotted var(--blue)}.stub b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}
+.stub.won{background:var(--deep);color:#fff}
+.btn{display:block;width:100%;min-height:50px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;padding:10px 16px}
+.card .btn{margin-top:16px}.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.note{margin-top:12px;color:#d5defa;font-size:16px}
+.link{background:none;border:0;padding:8px 0;text-decoration:underline;color:inherit;min-height:40px}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:14px;padding:4px 16px}
+.sheet.pad{padding:20px 16px}
+.person{padding:18px 0}.person+.person{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.row>*{min-width:0;overflow-wrap:anywhere}.row>:last-child{flex:none}
+.strip{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:10px 0}
+.strip i{height:9px;border-radius:5px;background:#d4dcf4}.strip i.on{background:var(--blue)}
+.cheers{display:flex;gap:8px}
+.cheers button{min-height:42px;min-width:58px;border-radius:21px;border:1px solid var(--line);background:#fff}
+.cheers button[aria-pressed=true]{border:2px solid var(--pink);color:var(--pink);font-weight:700}
+.comments{list-style:none;margin:12px 0 0;padding:0}.comments li{margin-bottom:6px;overflow-wrap:anywhere}
+.comments button{border:0;background:none;text-decoration:underline;font-size:15px;padding:4px 6px;color:#44548f}
+.say{display:flex;gap:8px;margin-top:10px}.say input{flex:1;min-width:0}
+.say button{border:0;border-radius:8px;background:var(--ink);color:#fff;padding:0 16px;font-weight:700}
+label{display:block;font-weight:700;margin-top:14px}
+label small{display:block;font-weight:400;font-size:15px;color:#3f4d85}
+input{width:100%;min-height:46px;border:1px solid #7f8dbf;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;margin-top:4px}
+.say input{margin:0}form .btn{margin-top:18px}
+.err{color:#a3123f;font-weight:700;margin-top:12px}.err:empty{display:none}
+.tix{list-style:none;margin:12px 0 0;padding:0}.tix li{padding:10px 0;border-top:1px solid var(--line)}
+.sheet+.sheet{margin-top:16px}summary{cursor:pointer;font-weight:700;padding:14px 0}
+details .btn{margin:12px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;background:#fff;color:var(--ink);border-radius:8px;padding:14px 16px;font-weight:700;box-shadow:0 6px 24px #0b1743;text-align:center}
+#toast:empty{display:none}
+</style>
+</head>
+<body>
+<div id="demo"></div>
+<header><h1>30-Day Punch Card</h1><p id="sub"></p></header>
+<nav id="nav" hidden></nav>
+<main id="main"><p>Loading…</p></main>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+const DEMO = !SUPABASE_URL || !SUPABASE_KEY, TIERS = [10,20,28], EMOJI = ["👏","🔥","💪"];
+const EMOJI_NAME = {"👏":"applause","🔥":"fire","💪":"strength"};
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem("pc_"+k)}catch{return mem[k]||null}},
+  set(k,v){mem[k]=v;try{v==null?localStorage.removeItem("pc_"+k):localStorage.setItem("pc_"+k,v)}catch{}}}, mem = {};
+let S = null, tab = "me", joinMode = "join", admin = "", busy = false, open = new Set();
+
+function el(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)){
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v; else if (v === true) e.setAttribute(k,""); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+}
+/* Dates are plain YYYY-MM-DD strings, handled in UTC so time zones can't shift them. */
+const add = (d,n) => new Date(Date.parse(d+"T00:00Z")+n*864e5).toISOString().slice(0,10);
+const fmt = (d,o) => new Date(d+"T00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",...o});
+const long = d => fmt(d,{weekday:"long",month:"long",day:"numeric"});
+const plural = (n,w) => n+" "+w+(n===1?"":"s");
+const tickets = n => TIERS.filter(t => n >= t).length;
+
+async function api(fn, args){
+  if (DEMO) return demo(fn, args);
+  const h = {"Content-Type":"application/json", apikey:SUPABASE_KEY.trim()};
+  if (SUPABASE_KEY.trim().startsWith("eyJ")) h.Authorization = "Bearer "+SUPABASE_KEY.trim();
+  let r;
+  try { r = await fetch(SUPABASE_URL.trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args)}); }
+  catch { return {error:"Couldn't connect. Check your internet and try again."}; }
+  const j = await r.json().catch(()=>null);
+  return r.ok && j ? j : {error:"The tracker couldn't load ("+r.status+"). If this keeps happening, tell your wellness champion."};
+}
+async function load(){
+  const r = await api("pc_state",{p_code:store.get("code"),p_token:store.get("token")});
+  if (r.error) return r;
+  if (!r.me) store.set("token",null);
+  S = r; return r;
+}
+async function act(fn, args, after){
+  if (busy) return; busy = true;
+  try {
+    const r = await api(fn,args);
+    if (r.error){ toast(r.error); if (r.error.startsWith("Log in")) { store.set("token",null); await load(); render(); } return; }
+    const l = await load(); if (l.error) toast(l.error);
+    render(); if (after) after(r);
+  } finally { busy = false; }
+}
+let tt; function toast(m){ $("toast").textContent = m; clearTimeout(tt); tt = setTimeout(()=>$("toast").textContent="",5000); }
+const person = id => S.people.find(p => p.id === id);
+
+function render(){
+  const end = add(S.start,S.days-1);
+  $("sub").textContent = "One habit, "+S.days+" days: "+fmt(S.start,{month:"long",day:"numeric"})+" to "+fmt(end,{month:"long",day:"numeric"});
+  $("nav").hidden = false;
+  $("nav").replaceChildren(...[["me",S.me?"My card":"Join"],["team","Team"],["raffle","Raffle"]].map(([k,t]) =>
+    el("button",{"aria-current":tab===k?"page":null,onclick(){tab=k;render();scrollTo(0,0)}},t)));
+  $("main").replaceChildren(...({me:S.me?myCard:joinForm,team:team,raffle:raffle}[tab])());
+}
+function codeForm(msg){
+  $("nav").hidden = true;
+  const i = el("input",{required:true,autocomplete:"off",autocapitalize:"none"});
+  $("main").replaceChildren(el("form",{class:"sheet pad",async onsubmit(e){e.preventDefault();store.set("code",i.value.trim());start();}},
+    el("h2",{},"Enter your team code"), el("label",{},"Team code",el("small",{},"It's in the invite from your wellness champion."),i),
+    el("p",{class:"err",role:"alert"},msg||""), el("button",{class:"btn"},"Open the tracker")));
+}
+function joinForm(){
+  const join = joinMode==="join";
+  const name = el("input",{required:true,maxlength:30,autocomplete:"off"}), habit = el("input",{required:true,maxlength:80,autocomplete:"off"}),
+    pin = el("input",{required:true,inputmode:"numeric",pattern:"[0-9]{4}",maxlength:4,autocomplete:"off",title:"4 digits"}), err = el("p",{class:"err",role:"alert"});
+  return [el("form",{class:"sheet pad",async onsubmit(e){
+      e.preventDefault(); if (busy) return; busy = true;
+      const a = {p_code:store.get("code"),p_name:name.value,p_pin:pin.value}; if (join) a.p_habit = habit.value;
+      const r = await api(join?"pc_join":"pc_login",a); busy = false;
+      if (r.error){ err.textContent = r.error; return; }
+      store.set("token",r.token); const l = await load(); if (l.error){ err.textContent = l.error; return; }
+      render(); toast(join?"You're in. Welcome!":"Welcome back.");
+    }},
+    el("h2",{},join?"Pick one habit":"Log in"),
+    el("label",{},"Your name",join&&el("small",{},"A first name or nickname is fine."),name),
+    join&&el("label",{},"Your daily habit",el("small",{},"Small enough to do most days, like “walk 10 minutes.” Your team will see this, so write “Personal goal” to keep it private."),habit),
+    el("label",{},join?"Choose a 4-digit PIN":"Your 4-digit PIN",join&&el("small",{},"You'll need it to log in on another device. Don't reuse a bank or phone PIN."),pin),
+    err, el("button",{class:"btn"},join?"Get my card":"Log in")),
+    el("button",{class:"link",onclick(){joinMode=join?"login":"join";render()}},join?"Already joined? Log in":"New here? Join the challenge")];
+}
+function myCard(){
+  const p = person(S.me), done = new Set(p.days), n = p.days.length, t = S.today, end = add(S.start,S.days-1);
+  const live = t >= S.start && t <= end;
+  const toggle = (d,cell) => { const on = !done.has(d); act("pc_check",{p_token:store.get("token"),p_day:d,p_done:on},()=>{
+      const c = document.querySelector(`[data-d="${d}"]`); if (c){ if (on) c.classList.add("pop"); if (cell) c.focus({preventScroll:true}); }
+      if (on && TIERS.includes(n+1)) toast(n+1+" days! You've earned "+(tickets(n+1)===1?"your first raffle ticket.":plural(tickets(n+1),"raffle ticket")+"."));
+    }); };
+  const cells = [];
+  for (let i=0;i<7;i++) cells.push(el("div",{class:"wd","aria-hidden":"true"},fmt(add(S.start,i),{weekday:"short"}).slice(0,2)));
+  for (let i=0;i<S.days;i++){
+    const d = add(S.start,i), can = d<=t && d>=add(t,-S.grace);
+    cells.push(el("button",{class:"day"+(d===t?" today":""),"data-d":d,disabled:!can,"aria-pressed":String(done.has(d)),"aria-label":long(d),onclick(){toggle(d,true)}},String(+d.slice(8))));
+  }
+  const next = TIERS.find(x=>x>n);
+  return [el("section",{},
+    el("div",{class:"card"},
+      el("div",{class:"row"},el("h2",{},p.name),el("span",{class:"big"},plural(n,"day"))),
+      el("p",{class:"habit"},p.habit), el("div",{class:"grid"},cells),
+      live&&el("button",{class:"btn"+(done.has(t)?" alt":""),onclick(){toggle(t)}},done.has(t)?"Undo today's punch":"Punch today")),
+    el("div",{class:"stubs"},TIERS.map((x,i)=>el("div",{class:"stub"+(n>=x?" won":"")},el("b",{},x+" days"),n>=x?"Earned":plural(i+1,"ticket"))))),
+    el("p",{class:"note"}, t<S.start ? "You're set. Punching starts "+long(S.start)+"."
+      : t>add(end,S.grace) ? "The challenge is over. You finished with "+plural(tickets(n),"raffle ticket")+"."
+      : (next ? plural(next-n,"more day")+" to reach "+plural(tickets(next),"raffle ticket")+". " : "You've earned all 3 raffle tickets. ")+"Forgot one? Tap any of the last "+S.grace+" days."),
+    ...[talk(p)],
+    el("button",{class:"link",onclick(){const h=prompt("Your daily habit",p.habit);if(h&&h.trim())act("pc_habit",{p_token:store.get("token"),p_habit:h})}},"Change my habit"),
+    " ", el("button",{class:"link",style:"margin-left:20px",onclick(){store.set("token",null);load().then(render)}},"Log out")];
+}
+function talk(p){
+  const cs = S.comments.filter(c=>c.to===p.id), ch = S.cheers.filter(c=>c.to===p.id);
+  if (!cs.length && !ch.length) return null;
+  return el("div",{class:"sheet pad",style:"margin-top:16px"},el("h3",{},"From your team"),
+    ch.length?el("p",{style:"margin-top:6px"},ch.map(c=>c.emoji+" "+c.n).join("   ")):null, comments(cs,p.id));
+}
+function comments(cs,pid){
+  const all = open.has(pid), show = all?cs:cs.slice(-3);
+  return el("ul",{class:"comments"},
+    cs.length>3&&!all&&el("li",{},el("button",{onclick(){open.add(pid);render()}},"Show all "+cs.length+" comments")),
+    show.map(c=>{ const f = person(c.from); return el("li",{},el("b",{},f?f.name:"Someone")," ",c.body,
+      c.from===S.me?el("button",{onclick(){act("pc_uncomment",{p_token:store.get("token"),p_id:c.id})}},"Delete")
+      :admin?el("button",{onclick(){if(confirm("Remove this comment?"))adm("remove_comment",c.id)}},"Remove"):null); }));
+}
+function team(){
+  if (!S.people.length) return [el("div",{class:"sheet pad"},el("h2",{},"No one has joined yet"),el("p",{},"Be the first: open the Join tab and pick a habit."))];
+  return [el("div",{class:"sheet"},S.people.map(p=>{
+    const done = new Set(p.days), n = p.days.length, mine = p.id===S.me;
+    const inp = el("input",{maxlength:280,required:true,"aria-label":"Comment for "+p.name,placeholder:"Cheer "+p.name+" on"});
+    return el("article",{class:"person"},
+      el("div",{class:"row"},el("h3",{},p.name+(mine?" (you)":"")),el("span",{},plural(n,"day")+(tickets(n)?", "+plural(tickets(n),"ticket"):""))),
+      el("p",{style:"overflow-wrap:anywhere"},p.habit),
+      el("div",{class:"strip","aria-hidden":"true"},Array.from({length:S.days},(_,i)=>el("i",{class:done.has(add(S.start,i))?"on":""}))),
+      el("div",{class:"cheers"},EMOJI.map(e=>{ const c = S.cheers.find(x=>x.to===p.id&&x.emoji===e);
+        return el("button",{disabled:mine||!S.me,"aria-pressed":String(!!(c&&c.mine)),"aria-label":"Send "+EMOJI_NAME[e]+" to "+p.name+", "+(c?c.n:0)+" so far",
+          onclick(){act("pc_cheer",{p_token:store.get("token"),p_to:p.id,p_emoji:e})}},e+" "+(c?c.n:"")); })),
+      comments(S.comments.filter(c=>c.to===p.id),p.id),
+      S.me&&!mine&&el("form",{class:"say",onsubmit(ev){ev.preventDefault();act("pc_comment",{p_token:store.get("token"),p_to:p.id,p_body:inp.value})}},inp,el("button",{},"Post")));
+  })), !S.me&&el("p",{class:"note"},"Join the challenge to cheer and comment.")];
+}
+const adm = (action,id,value,after) => act("pc_admin",{p_admin:admin,p_action:action,p_id:id==null?null:String(id),p_value:value??null},after);
+function raffle(){
+  const list = S.people.map(p=>({p,t:tickets(p.days.length)})).filter(x=>x.t).sort((a,b)=>b.t-a.t);
+  const total = list.reduce((a,x)=>a+x.t,0), last = add(S.start,S.days-1+S.grace);
+  const out = [];
+  if (S.draws.length) out.push(el("div",{class:"sheet pad"},el("h2",{},"Winners"),el("ul",{class:"tix"},S.draws.map(d=>el("li",{class:"row"},el("b",{},d.name),el("span",{style:"flex:0 1 auto"},d.prize))))));
+  out.push(el("div",{class:"sheet pad"},el("h2",{},total?plural(total,"ticket")+" in the raffle":"No tickets yet"),
+    el("p",{style:"margin-top:8px"},"10 days earns 1 ticket, 20 days earns 2, and 28 days earns 3. That's the total you hold, and the days don't need to be in a row."),
+    list.length?el("ul",{class:"tix"},list.map(x=>el("li",{class:"row"},el("span",{},x.p.name),el("b",{},plural(x.t,"ticket"))))):null));
+  const box = el("details",{class:"sheet",open:!!admin},el("summary",{},"Champion tools"));
+  if (!admin){
+    const i = el("input",{type:"password",required:true,autocomplete:"off"});
+    box.append(el("form",{async onsubmit(e){e.preventDefault();const v=i.value.trim(),r=await api("pc_admin",{p_admin:v,p_action:"check"});if(r.error)return toast(r.error);admin=v;render()}},
+      el("label",{},"Champion code",i),el("button",{class:"btn"},"Open tools")));
+  } else {
+    const prize = el("input",{required:true,maxlength:80});
+    box.append(el("form",{onsubmit(e){e.preventDefault();
+        if (S.today<=last && !confirm("People can still punch days through "+long(last)+". Draw now anyway?")) return;
+        adm("draw",null,prize.value,r=>toast("🎉 "+r.winner+" wins!"))}},
+      el("label",{},"Prize",el("small",{},"Each ticket is one chance to win. Past winners are left out."),prize),el("button",{class:"btn"},"Draw a winner")),
+      S.draws.length?el("button",{class:"link",onclick(){if(confirm("Undo the last draw?"))adm("undo_draw")}},"Undo last draw"):"",
+      el("h3",{style:"margin-top:16px"},"People"),
+      el("ul",{class:"tix"},S.people.map(p=>el("li",{},el("b",{},p.name),el("br"),
+        el("button",{class:"link",onclick(){const v=prompt("New 4-digit PIN for "+p.name);if(v)adm("reset_pin",p.id,v,()=>toast("PIN changed for "+p.name+"."))}},"Reset PIN"),
+        el("button",{class:"link",style:"margin-left:20px",onclick(){if(confirm("Remove "+p.name+" and all their days and comments? This can't be undone."))adm("remove_person",p.id)}},"Remove")))),
+      el("p",{style:"padding-bottom:16px"},"To remove a comment, open the Team tab while these tools are open."));
+  }
+  out.push(box); return out;
+}
+async function start(){
+  const h = new URLSearchParams(location.hash.slice(1)).get("team"); if (h) store.set("code",h);
+  if (DEMO) { $("demo").className="demo"; $("demo").textContent="Preview with sample people. Nothing is saved."; store.set("code","demo"); store.set("token","demo"); }
+  else if (!store.get("code")) return codeForm();
+  const r = await load();
+  if (r.error) return codeForm(r.error);
+  render();
+}
+/* Pick up teammates' changes, but never while someone is typing. */
+async function refresh(){ if (document.hidden||busy||!S||DEMO) return; const a=document.activeElement;
+  if ([...document.querySelectorAll("main input")].some(i=>i===a||i.value)) return;
+  const before = JSON.stringify(S), r = await load(); if (!r.error && !busy && JSON.stringify(S)!==before) render(); }
+setInterval(refresh,60000); document.addEventListener("visibilitychange",refresh); addEventListener("hashchange",start);
+
+/* Sample data for the preview only */
+let D;
+function demo(fn,a){
+  if (!D){ const s="2027-01-07", mk=(id,name,habit,skip,len=20)=>({id,name,habit,days:Array.from({length:len},(_,i)=>i).filter(i=>!skip.includes(i)).map(i=>add(s,i))});
+    D={today:add(s,19),start:s,days:30,grace:3,me:"a",draws:[],cid:9,people:[
+      mk("a","Sample Jo","Walk 10 minutes at lunch",[3,8,19]),mk("b","Sample Ana","Drink water before coffee",[]),
+      mk("c","Sample Ben","Phone down by 10 pm",[1,2,5,6,9,12,13,16]),mk("d","Sample Cleo","Personal goal",[4,5,6,10,11,17,18,19],16)],
+      comments:[{id:1,to:"b",from:"c",body:"You haven't missed a single day!"},{id:2,to:"a",from:"b",body:"Love seeing you out there at lunch."},{id:3,to:"c",from:"b",body:"Ten days in, keep it going."}],
+      cheers:[{to:"b",emoji:"🔥",n:4,mine:true},{to:"a",emoji:"👏",n:3,mine:false},{to:"c",emoji:"💪",n:2,mine:false}]}; }
+  const p=D.people.find(x=>x.id===D.me);
+  if (fn==="pc_state") return JSON.parse(JSON.stringify({...D,me:a.p_token?D.me:null}));
+  if (fn==="pc_join"||fn==="pc_login"){ if(a.p_habit&&p){p.name=a.p_name;p.habit=a.p_habit} return {token:"demo"}; }
+  if (fn==="pc_check") p.days = a.p_done?[...p.days,a.p_day].sort():p.days.filter(d=>d!==a.p_day);
+  if (fn==="pc_habit") p.habit=a.p_habit;
+  if (fn==="pc_comment") D.comments.push({id:++D.cid,to:a.p_to,from:D.me,body:a.p_body});
+  if (fn==="pc_uncomment") D.comments=D.comments.filter(c=>c.id!==a.p_id);
+  if (fn==="pc_cheer"){ let c=D.cheers.find(x=>x.to===a.p_to&&x.emoji===a.p_emoji); if(!c)D.cheers.push(c={to:a.p_to,emoji:a.p_emoji,n:0,mine:false}); c.mine=!c.mine; c.n+=c.mine?1:-1; if(!c.n)D.cheers=D.cheers.filter(x=>x!==c); }
+  if (fn==="pc_admin"){
+    if (a.p_action==="draw"){ const pool=D.people.filter(x=>!D.draws.some(d=>d.name===x.name)).flatMap(x=>Array(tickets(x.days.length)).fill(x)); if(!pool.length)return{error:"No one left to draw."}; const w=pool[Math.floor(Math.random()*pool.length)]; D.draws.push({name:w.name,prize:a.p_value}); return {winner:w.name}; }
+    if (a.p_action==="undo_draw") D.draws.pop();
+    if (a.p_action==="remove_comment") D.comments=D.comments.filter(c=>String(c.id)!==a.p_id);
+    if (a.p_action==="remove_person") { if(a.p_id===D.me)return{error:"In the preview you can't remove yourself."}; D.people=D.people.filter(x=>x.id!==a.p_id); D.comments=D.comments.filter(c=>c.to!==a.p_id&&c.from!==a.p_id); }
+  }
+  return {ok:true};
+}
+start();
+</script>
+</body>
+</html>
