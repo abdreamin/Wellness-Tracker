@@ -15,39 +15,39 @@ const SUPABASE_KEY = "sb_publishable_gmEYxGS4ghhsEjUsVOyFsA_CdlDRTlu";
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#20398f;--deep:#142666;--gold:#ffc62e;--gold2:#e9a900;--sheet:#f2f5fd;--line:#c3cdec;--pink:#c2255c;--ink:#142666}
+:root{--page:#1f4d3f;--on:#fff;--soft:#cfe3da;--deep:#12332a;--ink:#12332a;--shade:#0a211a;--card:#f6c5bf;--oncard:#12332a;--cell:#fbdcd8;--ring:#d58f87;--dim:#6b3a34;--sheet:#f3f8f5;--line:#c9dbd2;--quiet:#3f6153;--bar:#1f6b54;--pink:#b3264f;--focus:#ffd1cb}
 *{box-sizing:border-box}
-body{margin:0;background:var(--blue);color:#fff;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+body{margin:0;background:var(--page);color:var(--on);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
 main,header,nav{max-width:560px;margin:0 auto;padding:0 16px}
 h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
 h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
 h2{font-size:24px}h3{font-size:19px}p{margin:0}
-header{padding-top:24px;padding-bottom:16px}header p{margin-top:6px;color:#d5defa}
+header{padding-top:24px;padding-bottom:16px}header p{margin-top:6px;color:var(--soft)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default}
-:focus-visible{outline:3px solid #ff8fb3;outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 nav{display:flex;gap:4px}
-nav button{flex:1;min-height:46px;border:0;background:none;color:#d5defa;border-bottom:4px solid transparent;font-weight:700}
-nav button[aria-current=page]{color:#fff;border-color:var(--gold)}
+nav button{flex:1;min-height:46px;border:0;background:none;color:var(--soft);border-bottom:4px solid transparent;font-weight:700}
+nav button[aria-current=page]{color:var(--on);border-color:var(--card)}
 main{padding-top:20px;padding-bottom:64px}
-.demo{background:var(--deep);text-align:center;padding:8px 16px;font-size:15px}
-.card{background:var(--gold);color:var(--ink);border-radius:14px 14px 0 0;padding:20px 16px 18px}
+.demo{background:var(--deep);color:#fff;text-align:center;padding:8px 16px;font-size:15px}
+.card{background:var(--card);color:var(--oncard);border-radius:14px 14px 0 0;padding:20px 16px 18px}
 .card .habit{margin:4px 0 16px;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
 .grid .wd{font-size:14px;font-weight:700}
-.day{aspect-ratio:1;width:100%;padding:0;border-radius:50%;border:2px solid var(--gold2);background:#ffd663;font-weight:700;font-size:16px;color:var(--ink)}
-.day:disabled{background:none;color:#6b4f00}
-.day.today{border:3px solid var(--ink)}
-.day[aria-pressed=true]{background:var(--blue);border-color:var(--deep);color:#fff;box-shadow:inset 0 3px 4px #0b1743}
+.day{aspect-ratio:1;width:100%;padding:0;border-radius:50%;border:2px solid var(--ring);background:var(--cell);font-weight:700;font-size:16px;color:var(--oncard)}
+.day:disabled{background:none;color:var(--dim)}
+.day.today{border:3px solid var(--oncard)}
+.day[aria-pressed=true]{background:var(--page);border-color:var(--deep);color:var(--on);box-shadow:inset 0 3px 4px var(--shade)}
 .day.pop{animation:pop .28s ease-out}@keyframes pop{40%{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){.day.pop{animation:none}}
-.stubs{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px dotted var(--blue);background:var(--gold);border-radius:0 0 14px 14px;color:var(--ink);overflow:hidden}
+.stubs{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px dotted var(--page);background:var(--card);border-radius:0 0 14px 14px;color:var(--oncard);overflow:hidden}
 .stub{padding:12px 6px;text-align:center;font-size:15px;line-height:1.3}
-.stub+.stub{border-left:3px dotted var(--blue)}.stub b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}
+.stub+.stub{border-left:3px dotted var(--page)}.stub b{display:block;font:800 20px "Bricolage Grotesque",sans-serif}
 .stub.won{background:var(--deep);color:#fff}
 .btn{display:block;width:100%;min-height:50px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:700;padding:10px 16px}
 .card .btn{margin-top:16px}.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-.note{margin-top:12px;color:#d5defa;font-size:16px}
+.note{margin-top:12px;color:var(--soft);font-size:16px}
 .link{background:none;border:0;padding:8px 0;text-decoration:underline;color:inherit;min-height:40px}
 .sheet{background:var(--sheet);color:var(--ink);border-radius:14px;padding:4px 16px}
 .sheet.pad{padding:20px 16px}
@@ -55,24 +55,35 @@ main{padding-top:20px;padding-bottom:64px}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .row>*{min-width:0;overflow-wrap:anywhere}.row>:last-child{flex:none}
 .strip{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:10px 0}
-.strip i{height:9px;border-radius:5px;background:#d4dcf4}.strip i.on{background:var(--blue)}
+.strip i{height:9px;border-radius:5px;background:var(--line)}.strip i.on{background:var(--bar)}
 .cheers{display:flex;gap:8px}
 .cheers button{min-height:42px;min-width:58px;border-radius:21px;border:1px solid var(--line);background:#fff}
 .cheers button[aria-pressed=true]{border:2px solid var(--pink);color:var(--pink);font-weight:700}
 .comments{list-style:none;margin:12px 0 0;padding:0}.comments li{margin-bottom:6px;overflow-wrap:anywhere}
-.comments button{border:0;background:none;text-decoration:underline;font-size:15px;padding:4px 6px;color:#44548f}
+.comments button{border:0;background:none;text-decoration:underline;font-size:15px;padding:4px 6px;color:var(--quiet)}
+.comments time{font-size:15px;color:var(--quiet);margin-left:4px}.comments .more{min-height:40px;padding:4px 0;font-weight:700}
 .say{display:flex;gap:8px;margin-top:10px}.say input{flex:1;min-width:0}
 .say button{border:0;border-radius:8px;background:var(--ink);color:#fff;padding:0 16px;font-weight:700}
 label{display:block;font-weight:700;margin-top:14px}
-label small{display:block;font-weight:400;font-size:15px;color:#3f4d85}
-input{width:100%;min-height:46px;border:1px solid #7f8dbf;border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;margin-top:4px}
+label small{display:block;font-weight:400;font-size:15px;color:var(--quiet)}
+input{width:100%;min-height:46px;border:1px solid var(--quiet);border-radius:8px;background:#fff;color:var(--ink);padding:8px 12px;margin-top:4px}
 .say input{margin:0}form .btn{margin-top:18px}
 .err{color:#a3123f;font-weight:700;margin-top:12px}.err:empty{display:none}
 .tix{list-style:none;margin:12px 0 0;padding:0}.tix li{padding:10px 0;border-top:1px solid var(--line)}
 .sheet+.sheet{margin-top:16px}summary{cursor:pointer;font-weight:700;padding:14px 0}
 details .btn{margin:12px 0}
-#toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;background:#fff;color:var(--ink);border-radius:8px;padding:14px 16px;font-weight:700;box-shadow:0 6px 24px #0b1743;text-align:center}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;max-width:480px;margin:auto;background:#fff;color:var(--ink);border-radius:8px;padding:14px 16px;font-weight:700;box-shadow:0 6px 24px var(--shade);text-align:center}
 #toast:empty{display:none}
+.news{background:var(--card);color:var(--oncard);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+dialog{border:0;padding:0;background:none;color:var(--oncard);width:min(340px,calc(100vw - 40px));text-align:center;overflow:visible}
+dialog::backdrop{background:var(--deep);opacity:.88}
+.ticket{background:var(--card);border-radius:14px;padding:32px 20px 20px;position:relative}
+.ticket .n{font:800 84px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.04em}
+.ticket h2{margin-bottom:18px}.ticket p{border-top:3px dotted var(--deep);margin:0 -20px;padding:18px 20px 0}
+.ticket .btn{margin-top:18px}
+.bit{position:fixed;top:-20px;width:10px;height:16px;border-radius:2px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}}
 </style>
 </head>
 <body>
@@ -133,6 +144,16 @@ async function act(fn, args, after){
   } finally { busy = false; }
 }
 let tt; function toast(m){ $("toast").textContent = m; clearTimeout(tt); tt = setTimeout(()=>$("toast").textContent="",5000); }
+function celebrate(n){
+  const t = tickets(n), d = el("dialog",{"aria-labelledby":"won",onclose(){d.remove()}},
+    el("div",{class:"ticket"},el("div",{class:"n"},String(n)),el("h2",{id:"won"},"days done!"),
+      el("p",{},"🎟️ "+["You earned your first raffle ticket.","You're up to 2 raffle tickets.","You have all 3 raffle tickets. Amazing work."][t-1]),
+      el("button",{class:"btn",onclick(){d.close()}},t<3?"Keep going":"Woohoo!")),
+    Array.from({length:44},(_,i)=>el("i",{class:"bit","aria-hidden":"true",style:`left:${Math.random()*100}vw;background:${["#fff","#f6c5bf","#ffcf5c","#7fc4a5"][i%4]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-delay:${Math.random()*.9}s`})));
+  document.body.append(d); d.showModal();
+}
+/* Anyone who earned a ticket in the last 3 days */
+const news = () => S.people.map(p=>({p,t:TIERS.filter(t=>p.days.length>=t).pop()})).filter(x=>x.t&&x.p.days[x.t-1]>=add(S.today,-3));
 const person = id => S.people.find(p => p.id === id);
 
 function render(){
@@ -141,7 +162,7 @@ function render(){
   $("nav").hidden = false;
   $("nav").replaceChildren(...[["me",S.me?"My card":"Join"],["team","Team"],["raffle","Raffle"]].map(([k,t]) =>
     el("button",{"aria-current":tab===k?"page":null,onclick(){tab=k;render();scrollTo(0,0)}},t)));
-  $("main").replaceChildren(...({me:S.me?myCard:joinForm,team:team,raffle:raffle}[tab])());
+  $("main").replaceChildren(...({me:S.me?myCard:joinForm,team:team,raffle:raffle}[tab])().filter(x => x != null && x !== false));
 }
 function codeForm(msg){
   $("nav").hidden = true;
@@ -174,7 +195,7 @@ function myCard(){
   const live = t >= S.start && t <= end;
   const toggle = (d,cell) => { const on = !done.has(d); act("pc_check",{p_token:store.get("token"),p_day:d,p_done:on},()=>{
       const c = document.querySelector(`[data-d="${d}"]`); if (c){ if (on) c.classList.add("pop"); if (cell) c.focus({preventScroll:true}); }
-      if (on && TIERS.includes(n+1)) toast(n+1+" days! You've earned "+(tickets(n+1)===1?"your first raffle ticket.":plural(tickets(n+1),"raffle ticket")+"."));
+      if (on && TIERS.includes(n+1)) celebrate(n+1);
     }); };
   const cells = [];
   for (let i=0;i<7;i++) cells.push(el("div",{class:"wd","aria-hidden":"true"},fmt(add(S.start,i),{weekday:"short"}).slice(0,2)));
@@ -202,17 +223,23 @@ function talk(p){
   return el("div",{class:"sheet pad",style:"margin-top:16px"},el("h3",{},"From your team"),
     ch.length?el("p",{style:"margin-top:6px"},ch.map(c=>c.emoji+" "+c.n).join("   ")):null, comments(cs,p.id));
 }
+const sent = at => { const d = new Date(at); return isNaN(d) ? "" : d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); };
+/* Newest first: 5 at a time unless opened */
 function comments(cs,pid){
-  const all = open.has(pid), show = all?cs:cs.slice(-3);
+  const all = open.has(pid), list = [...cs].reverse(), show = all?list:list.slice(0,5);
   return el("ul",{class:"comments"},
-    cs.length>3&&!all&&el("li",{},el("button",{onclick(){open.add(pid);render()}},"Show all "+cs.length+" comments")),
-    show.map(c=>{ const f = person(c.from); return el("li",{},el("b",{},f?f.name:"Someone")," ",c.body,
+    show.map(c=>{ const f = person(c.from); return el("li",{},el("b",{},f?f.name:"Someone")," ",el("time",{datetime:c.at},sent(c.at)),
       c.from===S.me?el("button",{onclick(){act("pc_uncomment",{p_token:store.get("token"),p_id:c.id})}},"Delete")
-      :admin?el("button",{onclick(){if(confirm("Remove this comment?"))adm("remove_comment",c.id)}},"Remove"):null); }));
+      :admin?el("button",{onclick(){if(confirm("Remove this comment?"))adm("remove_comment",c.id)}},"Remove"):null,
+      el("div",{},c.body)); }),
+    cs.length>5&&el("li",{},el("button",{class:"more","aria-expanded":String(all),onclick(){all?open.delete(pid):open.add(pid);render()}},all?"Show fewer":"See all "+cs.length+" messages")));
 }
 function team(){
   if (!S.people.length) return [el("div",{class:"sheet pad"},el("h2",{},"No one has joined yet"),el("p",{},"Be the first: open the Join tab and pick a habit."))];
-  return [el("div",{class:"sheet"},S.people.map(p=>{
+  const nw = news();
+  return [nw.length ? el("div",{class:"news"},el("h3",{},"New raffle tickets 🎟️"),nw.map(x=>el("p",{},el("b",{},x.p.id===S.me?"You":x.p.name)," reached "+x.t+" days")),
+      nw.some(x=>x.p.id!==S.me)&&S.me?el("p",{style:"margin-top:6px"},"Send them a cheer below."):null) : null,
+    el("div",{class:"sheet"},S.people.map(p=>{
     const done = new Set(p.days), n = p.days.length, mine = p.id===S.me;
     const inp = el("input",{maxlength:280,required:true,"aria-label":"Comment for "+p.name,placeholder:"Cheer "+p.name+" on"});
     return el("article",{class:"person"},
@@ -276,14 +303,14 @@ function demo(fn,a){
     D={today:add(s,19),start:s,days:30,grace:3,me:"a",draws:[],cid:9,people:[
       mk("a","Sample Jo","Walk 10 minutes at lunch",[3,8,19]),mk("b","Sample Ana","Drink water before coffee",[]),
       mk("c","Sample Ben","Phone down by 10 pm",[1,2,5,6,9,12,13,16]),mk("d","Sample Cleo","Personal goal",[4,5,6,10,11,17,18,19],16)],
-      comments:[{id:1,to:"b",from:"c",body:"You haven't missed a single day!"},{id:2,to:"a",from:"b",body:"Love seeing you out there at lunch."},{id:3,to:"c",from:"b",body:"Ten days in, keep it going."}],
+      comments:[{id:1,to:"b",from:"c",body:"You haven't missed a single day!",at:"2027-01-25T20:00Z"},{id:2,to:"a",from:"b",body:"Love seeing you out there at lunch.",at:"2027-01-21T20:00Z"},{id:3,to:"c",from:"b",body:"Ten days in, keep it going.",at:"2027-01-22T20:00Z"}],
       cheers:[{to:"b",emoji:"🔥",n:4,mine:true},{to:"a",emoji:"👏",n:3,mine:false},{to:"c",emoji:"💪",n:2,mine:false}]}; }
   const p=D.people.find(x=>x.id===D.me);
   if (fn==="pc_state") return JSON.parse(JSON.stringify({...D,me:a.p_token?D.me:null}));
   if (fn==="pc_join"||fn==="pc_login"){ if(a.p_habit&&p){p.name=a.p_name;p.habit=a.p_habit} return {token:"demo"}; }
   if (fn==="pc_check") p.days = a.p_done?[...p.days,a.p_day].sort():p.days.filter(d=>d!==a.p_day);
   if (fn==="pc_habit") p.habit=a.p_habit;
-  if (fn==="pc_comment") D.comments.push({id:++D.cid,to:a.p_to,from:D.me,body:a.p_body});
+  if (fn==="pc_comment") D.comments.push({id:++D.cid,to:a.p_to,from:D.me,body:a.p_body,at:new Date().toISOString()});
   if (fn==="pc_uncomment") D.comments=D.comments.filter(c=>c.id!==a.p_id);
   if (fn==="pc_cheer"){ let c=D.cheers.find(x=>x.to===a.p_to&&x.emoji===a.p_emoji); if(!c)D.cheers.push(c={to:a.p_to,emoji:a.p_emoji,n:0,mine:false}); c.mine=!c.mine; c.n+=c.mine?1:-1; if(!c.n)D.cheers=D.cheers.filter(x=>x!==c); }
   if (fn==="pc_admin"){
